@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL TRACE | CASE 042</title>
+<style>
+:root{--bg:#070a10;--panel:#101722;--line:#263647;--cyan:#63e6e2;--red:#ff5364;--muted:#9aabba;--white:#eaf2f8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#142638 0,#070a10 45%);color:var(--white);font:15px/1.55 Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0 20px}
+.brand{letter-spacing:4px;font-weight:800;color:var(--cyan);font-size:20px}.tag{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#111b28,#0b111a);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 12px 35px #0005}
+h1,h2,h3{margin-top:0}h1{font-size:clamp(27px,5vw,46px);letter-spacing:2px}h2{font-size:20px;color:var(--cyan)}h3{font-size:16px}
+.muted{color:var(--muted)}.red{color:var(--red)}.mono{font-family:Consolas,monospace}
+button,input,select{font:inherit}button{background:var(--cyan);color:#061014;border:0;padding:12px 18px;border-radius:6px;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.12)}
+input,select{background:#070d14;border:1px solid #34485a;color:var(--white);padding:12px;border-radius:6px;width:100%;margin:6px 0 12px}
+.gate{max-width:520px;margin:10vh auto;text-align:center}.gate .symbol{font-size:46px;color:var(--cyan)}.gate input{text-align:center;letter-spacing:5px;font-size:20px}.error{color:var(--red);min-height:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile{background:#0a111a;border:1px solid var(--line);border-radius:8px;padding:14px}.stamp{color:var(--red);font:12px Consolas,monospace;letter-spacing:1px}.screen{height:115px;background:repeating-linear-gradient(0deg,#111a20 0 2px,#0b1219 2px 4px);border:1px solid #35404b;display:flex;align-items:center;justify-content:center;color:#93a9b4;font:12px Consolas,monospace;margin:8px 0}
+.log{font:13px/1.8 Consolas,monospace;white-space:pre-wrap;background:#070d13;padding:13px;border-radius:7px;border:1px solid #1e2c39;overflow-wrap:anywhere}
+.timer{font:800 24px Consolas,monospace;color:var(--red)}.hidden{display:none!important}.clue{border-left:3px solid var(--cyan);padding:8px 12px;margin:10px 0;background:#0a131c}
+footer{text-align:center;color:#718392;font-size:12px;padding:25px}
+@media(max-width:600px){.wrap{padding:14px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="brand">SIGNAL TRACE</div><div class="tag">DIGITAL FORENSICS UNIT // TRAINING SIMULATION</div></div><div class="tag">CASE FILE 042</div></header>
+<section id="gate" class="panel gate">
+<div class="symbol">▣</div><div class="tag">RESTRICTED ACCESS</div>
+<h1>CASE 042</h1><p class="muted">An incident has been reported. Authorisation is required to access the investigation file.</p>
+<label for="pass" class="tag">ENTER ACCESS WORD</label>
+<input id="pass" type="password" placeholder="ACCESS WORD" autocomplete="off">
+<button id="unlock">UNLOCK CASE</button>
+<div id="error" class="error" aria-live="polite"></div>
+<p class="muted" style="font-size:12px">TRAINING ENVIRONMENT • FICTIONAL CASE DATA</p>
+</section>
+<main id="game" class="hidden">
+<section class="panel">
+<div class="top" style="border:0;padding:0"><div><div class="tag red">ACTIVE INVESTIGATION</div><h1>THE PHANTOM LOGIN</h1><p class="muted">A confidential student records folder was accessed and copied at 18:42. Identify who used a phishing email and unauthorised guest-network access.</p></div><div><div class="tag">TIME REMAINING</div><div class="timer" id="timer">20:00</div></div></div>
+<p><b>YOUR MISSION:</b> Review the evidence, identify the person responsible, and submit a conclusion before the timer expires.</p>
+</section>
+<section class="panel"><h2>01 / CCTV ARCHIVE</h2><p class="muted">Simulated CCTV stills and operator notes. These are fictional training exhibits, not real footage.</p>
+<div class="grid">
+<div class="tile"><div class="stamp">CAM 01 • 18:31:08</div><div class="screen">[ SIMULATED CCTV FEED ]</div><b>North corridor</b><p class="muted">A person wearing a dark hoodie enters the media room carrying a laptop sleeve. Face not visible.</p></div>
+<div class="tile"><div class="stamp">CAM 03 • 18:39:51</div><div class="screen">[ SIMULATED CCTV FEED ]</div><b>Media-room entrance</b><p class="muted">A temporary AV crew badge is visible. The person pauses near the guest Wi-Fi notice.</p></div>
+<div class="tile"><div class="stamp">CAM 05 • 18:44:16</div><div class="screen">[ SIMULATED CCTV FEED ]</div><b>East exit</b><p class="muted">A person leaves carrying the same laptop sleeve. No equipment is removed from the room.</p></div>
+</div></section>
+<section class="panel"><h2>02 / EMAIL FORENSICS</h2><div class="log">SUBJECT: Urgent account verification
+FROM: it-support@campus-verlfy.example
+RECEIVED: 18:36
+DISPLAY NAME: Campus IT Support
+
+HEADER CHECK:
+Reply-To: helpdesk@campus-verlfy.example
+SPF: FAIL
+DKIM: NONE
+LINK: hxxps://campus-verlfy.example/session-check
+
+NOTE: The legitimate school domain in this simulation is campus-verify.example.
+The email asks the recipient to "confirm access" immediately.</div>
+<div class="clue"><b>Clue A:</b> The sender domain uses a look-alike spelling and the sender authentication check failed.</div></section>
+<section class="panel"><h2>03 / NETWORK & ACCESS LOGS</h2><div class="log">18:37:02  Guest Wi-Fi login      DEVICE: MINT-7
+18:38:19  Failed portal request  DEVICE: MINT-7
+18:40:03  Records folder viewed  ACCOUNT: temp.av
+18:42:11  Bulk export initiated  DEVICE: MINT-7
+18:43:06  Session ended          DEVICE: MINT-7
+
+REGISTERED DEVICE:
+MINT-7  =  temporary AV laptop
+Assigned checkout: 17:55
+Return recorded: 19:10</div>
+<div class="clue"><b>Clue B:</b> The records export and the suspicious guest-network session share the same device ID.</div></section>
+<section class="panel"><h2>04 / PERSONS OF INTEREST</h2><div class="grid">
+<div class="tile"><h3>01 — Mira Sen</h3><p class="muted">Student volunteer. Says she left at 18:20. Uses personal phone; no temporary AV checkout.</p></div>
+<div class="tile"><h3>02 — Arjun Das</h3><p class="muted">IT assistant. Had authorised access earlier that day. Says his shift ended at 18:00.</p></div>
+<div class="tile"><h3>03 — Dev Rao</h3><p class="muted">Temporary AV contractor. Checked out laptop MINT-7. Badge access to media room until 19:00.</p></div>
+<div class="tile"><h3>04 — Leena Paul</h3><p class="muted">Library assistant. Was assigned to the west wing. No access to the media room or AV equipment.</p></div>
+</div></section>
+<section class="panel"><h2>05 / INVESTIGATOR'S SUBMISSION</h2><p>Who is most strongly linked to the unauthorised access? Select one suspect and explain using at least two pieces of evidence.</p>
+<label for="suspect" class="tag">SUSPECT</label><select id="suspect"><option value="">Select a person...</option><option>Mira Sen</option><option>Arjun Das</option><option>Dev Rao</option><option>Leena Paul</option></select>
+<label for="reason" class="tag">YOUR REASONING</label><textarea id="reason" rows="5" style="width:100%;background:#070d14;color:var(--white);border:1px solid #34485a;border-radius:6px;padding:12px" placeholder="Explain which clues connect your suspect to the incident..."></textarea>
+<button id="submit">CHECK IDENTIFICATION</button><div id="result" class="clue hidden" aria-live="polite"></div>
+<div id="finishBox" class="clue hidden"><h3>CASE CLOSURE AUTHORIZATION</h3><p class="muted">Enter the code found in the network evidence to stop the countdown and record your time.</p><label for="finishCode" class="tag">CLOSURE CODE</label><input id="finishCode" type="text" placeholder="ENTER CLOSURE CODE" autocomplete="off"><button id="finish">STOP TIMER &amp; CLOSE CASE</button><div id="finishMsg" class="muted" aria-live="polite"></div></div>
+</section>
+</main>
+<footer>FICTIONAL CYBERSECURITY TRAINING GAME • CASE 042 • ALL IDENTITIES AND RECORDS ARE INVENTED</footer>
+</div>
+<script>
+const gate=document.getElementById('gate'),game=document.getElementById('game'),pass=document.getElementById('pass'),error=document.getElementById('error');
+function unlock(){if(pass.value.trim().toLowerCase()==='brain'){gate.classList.add('hidden');game.classList.remove('hidden');startTimer()}else{error.textContent='ACCESS DENIED — incorrect access word.';pass.value='';pass.focus()}}
+document.getElementById('unlock').addEventListener('click',unlock);
+pass.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+let remaining=1200,clock=null,startedAt=null,finished=false;
+function startTimer(){if(clock)return;startedAt=Date.now();clock=setInterval(()=>{remaining--;const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s;if(remaining<=0){clearInterval(clock);clock=null;document.getElementById('timer').textContent='TIME UP';document.getElementById('submit').disabled=true;document.getElementById('finishBox').classList.add('hidden')}},1000)}
+document.getElementById('submit').addEventListener('click',()=>{const suspect=document.getElementById('suspect').value,reason=document.getElementById('reason').value.trim(),out=document.getElementById('result');out.classList.remove('hidden');if(!suspect||reason.length<20){out.textContent='Please select a suspect and provide a more detailed explanation (at least 20 characters).';return}if(suspect==='Dev Rao'){out.innerHTML='<b class="red">IDENTIFICATION ACCEPTED</b><br>Dev Rao is the correct suspect. The AV checkout register links Dev to MINT-7, and the network log links MINT-7 to the records export. The CCTV note also places an AV-badge wearer near the media room.<br><br>Enter the case-closure code to stop the timer and record your completion time.';document.getElementById('finishBox').classList.remove('hidden')}else{out.innerHTML='<b class="red">IDENTIFICATION NOT ACCEPTED</b><br>This suspect is not the strongest match. Re-check the device ID, AV checkout register, CCTV notes, and event times. The timer is still running.'}});
+
+document.getElementById('finish').addEventListener('click',()=>{const code=document.getElementById('finishCode').value.trim().toUpperCase(),msg=document.getElementById('finishMsg');if(code!=='MINT7'){msg.textContent='CODE REJECTED — check the evidence and try again.';return}if(finished)return;finished=true;clearInterval(clock);clock=null;const elapsed=Math.min(1200,Math.floor((Date.now()-startedAt)/1000)),mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0'),time=mm+':'+ss;document.getElementById('timer').textContent='STOPPED';document.getElementById('submit').disabled=true;document.getElementById('finish').disabled=true;msg.innerHTML='<b class="red">CASE CLOSED</b><br>Completion time: <b>'+time+'</b><br>Your investigation time has been recorded on this device.';const record='SIGNAL TRACE — CASE 042\\nSuspect identified: Dev Rao\\nCompletion time: '+time+'\\nElapsed seconds: '+elapsed+'\\n';const blob=new Blob([record],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='CASE_042_completion_time.txt';a.click();URL.revokeObjectURL(url);try{const prior=JSON.parse(localStorage.getItem('signalTraceResults')||'[]');prior.push({case:'042',suspect:'Dev Rao',completionTime:time,elapsedSeconds:elapsed,completedAt:new Date().toISOString()});localStorage.setItem('signalTraceResults',JSON.stringify(prior))}catch(e){}});
+</script>
+</body></html>
